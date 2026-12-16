@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Twins — a spot-the-difference hunt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="topbar">
+    <div id="brand">
+      <h1>Lantern Twins</h1>
+      <p id="tagline">Two pictures, almost twins. Find every difference before the lanterns dim.</p>
+    </div>
+    <div id="hud" aria-live="polite">
+      <div class="stat big"><span class="stat-label">Still hiding</span><span id="remaining">7</span></div>
+      <div class="stat"><span class="stat-label">Found</span><span id="foundCount">0 / 7</span></div>
+      <div class="stat"><span class="stat-label">Time</span><span id="clock">1:30</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span id="score">0</span></div>
+      <div class="stat"><span class="stat-label">Level</span><span id="levelName">1 · Harbor Dawn</span></div>
+    </div>
+  </header>
+
+  <div id="timerTrack"><div id="timerFill"></div></div>
+  <div id="dots" aria-hidden="true"></div>
+
+  <section id="boardWrap">
+    <canvas id="board" width="1180" height="470" tabindex="0"
+      aria-label="Two nearly identical pictures side by side. Click a difference on either picture, or move the ring with the arrow keys and press Enter."></canvas>
+    <div id="overlay" hidden>
+      <div id="overlayCard">
+        <h2 id="overlayTitle">Level clear!</h2>
+        <p id="overlayText"></p>
+        <div id="overlayStats"></div>
+        <button id="overlayButton" type="button">Next level</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <button id="hintButton" type="button">Hint <span id="hintsLeft">(3)</span> <kbd>H</kbd></button>
+    <button id="restartButton" type="button">Restart level <kbd>R</kbd></button>
+    <button id="soundButton" type="button">Sound on <kbd>M</kbd></button>
+    <p id="howto">Click either picture where they differ. A wrong click costs 5 seconds.
+      Arrow keys move the ring, <kbd>Enter</kbd> marks, <kbd>Tab</kbd> swaps picture.</p>
+    <p id="message" role="status"></p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
